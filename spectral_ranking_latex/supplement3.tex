@@ -1,0 +1,22 @@
+\documentclass[11pt]{article}
+\input{preamble}
+\externaldocument[M-]{main}
+\externaldocument[S1-]{supplement1}
+\externaldocument[S2-]{supplement2}
+% S3-numbered sections, equations, figures and tables
+\renewcommand{\thesection}{S3.\arabic{section}}
+\renewcommand{\theequation}{S3.\arabic{equation}}
+\renewcommand{\thefigure}{S3.\arabic{figure}}
+\renewcommand{\thetable}{S3.\arabic{table}}
+
+\title{\papertitle\\[6pt]\large Supplement 3: Errors and uncertainties}
+\authorblock
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\input{sections/s3_errors}
+
+\printbibliography
+\end{document}
