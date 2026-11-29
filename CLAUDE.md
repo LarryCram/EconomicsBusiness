@@ -33,7 +33,7 @@ Never point `OPENALEX` at `openalex_jul26`/`openalex_oct26` and never write to `
 - `--empty` reproduces the locked baseline exactly (checked with `spectral_ranking/compare_rankings_db.py`).
 - `verify_edge_lists.py` is broken: it queries the catalog column `t_x`, which no longer exists.
 - Revision analyses:
-  - `split_institution_ranking.py`
+  - `split_institution_ranking.py` (`--fin-split` adds a finance/accounting node F: B journals with ≥2 of the 4 finance/accounting signals; tables suffixed `_fin`)
   - `survivorship_transitions.py`
   - `finance_reclassification.py`
   - `benchmark_journals.py` (tier and membership benchmarks; cardinal log v vs log AIS with v bands → `data/benchmark_journals_ais.csv`)
@@ -43,6 +43,7 @@ Never point `OPENALEX` at `openalex_jul26`/`openalex_oct26` and never write to `
   - `computational_cost.py` (runtime and peak memory of counts, MNCS, journal-only KH, work-level KH, bipartite and joint PF from the baseline edge list, one thread each → `data/computational_cost.csv`; Supplement 1 `tab:cost`)
   - `mncs_comparison.py` (combined v against field-normalised MNCS with paired bootstrap bands → `data/mncs_comparison_summary.csv`, `_by_rank.csv`; `--counting full` gives the FWCI-like full-counting variant → `data/mncs_comparison_full_*.csv`)
   - `fig_institution_tiers.py` (box plots of log π and log v by tier of GRAS Economics/Finance/Management/Business Administration and RePEc → `plots/fig_inst_tiers_latex.pdf`; split E/B (or E/Fin-Acc/B with `--split-tag fin`) nodes against field-matched lists → `fig_inst_tiers_split_latex.pdf`; journals → `fig_journal_tiers_latex.pdf`). Institution validation is the paper's main question; journals are secondary.
+  - `benchmark_institution_top10.py` (top 10 of each external institution list and our top 10 with bootstrap rank intervals; disagreement scale median |Δlog10 rank| for external pairs, ours vs each list, and bootstrap replicates → `data/benchmark_institutions_top10_*.csv`, `data/benchmark_ranking_disagreement.csv`)
 - In-text numbers are tracked in `spectral_ranking_latex/NUMBERS_CHECKLIST.md`.
 - **Planned restructure (2026-11-30, not yet executed): see `PLAN_QSS_RESTRUCTURE.md`.** Three supplements (S1 method only — no OpenAlex, corpus facts or results; S2 specification sensitivity; S3 errors), new self-reference flag σ (0 keep, 1 drop), no TikZ schematic, no cost table, institution tier box plot replaces `tab:institution_tiers`.
 - Submitted-version figures are reproduced in `plots/qss_submitted/`.

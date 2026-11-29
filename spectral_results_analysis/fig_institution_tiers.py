@@ -26,7 +26,7 @@ WORKING/benchmarks/benchmark_journals.csv (benchmark_journals.py).
 
 Usage:
   ECONBUS_CONFIG=config.rev.yaml .venv/bin/python spectral_results_analysis/fig_institution_tiers.py
-      [--split-tag fin]     # use the E/F/B/A/X split (default: E/B/A/X)
+      [--split-tag '']      # E/B/A/X split instead of the default E/Fin-Acc/B/A/X
 """
 
 import argparse
@@ -152,7 +152,8 @@ def journal_figure(paths, out):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--split-tag', default='', help="suffix of the split tables, e.g. 'fin'")
+    ap.add_argument('--split-tag', default='fin',
+                    help="suffix of the split tables: 'fin' (E/Fin-Acc/B/A/X, default) or '' (E/B/A/X)")
     args = ap.parse_args()
     matplotlib.use('Agg')
     paths = load_config()

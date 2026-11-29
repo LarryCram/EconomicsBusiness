@@ -107,6 +107,10 @@ ALIASES = {
     'university new south wales': 'UNSW Sydney',
     'banca d italia': 'Bank of Italy',
     'sciences po': "Institut d'Etudes Politiques de Paris",
+    # the prefix rule picked the wrong institution for these (checked 2026-11-30)
+    'state university new york binghamton': 'Binghamton University',
+    'osaka university': 'The University of Osaka',
+    'guangdong university finance economics': 'Guangdong University Of Finances and Economics',
 }
 
 RANK_TIERS = {
@@ -149,8 +153,8 @@ def matcher(ci: pd.DataFrame):
     def f(name, country):
         cc = COUNTRY.get(country)
         n = norm(name)
-        if n in ALIASES and ALIASES[n] in by_name:
-            return by_name[ALIASES[n]], 'alias'
+        if n in ALIASES:     # an alias is final: never fall through to the prefix rule
+            return (by_name[ALIASES[n]], 'alias') if ALIASES[n] in by_name else (np.nan, '')
         g = by_cc.get(cc)
         if g is None:
             return np.nan, ''

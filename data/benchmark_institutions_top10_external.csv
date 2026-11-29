@@ -1,0 +1,51 @@
+list,ext_rank,ext_name,institution_idx,oa_name,type,rank_pi,rank_pi_lo,rank_pi_hi,node,rank_pi_node,rank_v,rank_v_lo,rank_v_hi
+GRAS Economics,1,University of Chicago,40347166,University of Chicago,education,1,1.0,1.0,E,1.0,3,3.0,4.0
+GRAS Economics,2,Harvard University,136199984,Harvard University,education,4,3.0,4.0,E,3.0,11,9.0,15.0
+GRAS Economics,3,Massachusetts Institute of Technology,63966007,Massachusetts Institute of Technology,education,12,10.0,14.0,E,12.0,20,15.0,23.0
+GRAS Economics,4,Stanford University,97018004,Stanford University,education,3,2.0,4.0,E,5.0,5,4.0,7.0
+GRAS Economics,5,"University of California, Berkeley",95457486,"University of California, Berkeley",education,7,6.0,7.0,E,6.0,17,14.0,22.0
+GRAS Economics,6,Princeton University,20089843,Princeton University,education,13,11.0,15.0,E,7.0,6,5.0,8.0
+GRAS Economics,7,Yale University,32971472,Yale University,education,10,9.0,12.0,E,8.0,9,8.0,14.0
+GRAS Economics,8,The London School of Economics and Political Science,909854389,London School of Economics and Political Science,education,11,9.0,13.0,E,9.0,72,62.0,87.0
+GRAS Economics,9,Columbia University,78577930,Columbia University,education,8,8.0,9.0,E,10.0,33,29.975,41.0
+GRAS Economics,10,New York University,57206974,New York University,education,9,8.0,11.0,E,11.0,25,23.0,30.0
+RePEc,1,National Bureau of Economic Research (NBER),1321305853,National Bureau of Economic Research,nonprofit,2,2.0,3.0,E,2.0,2,2.0,2.0
+RePEc,2,Harvard University → Department of Economics,136199984,Harvard University,education,4,3.0,4.0,E,3.0,11,9.0,15.0
+RePEc,3,London School of Economics (LSE),909854389,London School of Economics and Political Science,education,11,9.0,13.0,E,9.0,72,62.0,87.0
+RePEc,4,Massachusetts Institute of Technology (MIT) → Economics  Department,63966007,Massachusetts Institute of Technology,education,12,10.0,14.0,E,12.0,20,15.0,23.0
+RePEc,5,World Bank Group,1334329717,World Bank,other,99,77.0,129.0,E,34.0,243,190.975,302.0
+RePEc,6,University of Chicago → Booth School of Business,40347166,University of Chicago,education,1,1.0,1.0,E,1.0,3,3.0,4.0
+RePEc,7,University of California-Berkeley → Department of Economics,95457486,"University of California, Berkeley",education,7,6.0,7.0,E,6.0,17,14.0,22.0
+RePEc,8,International Monetary Fund (IMF),1310145890,International Monetary Fund,other,70,63.0,78.0,E,28.0,183,154.0,218.0
+RePEc,9,University of Chicago → Department of Economics,40347166,University of Chicago,education,1,1.0,1.0,E,1.0,3,3.0,4.0
+RePEc,10,Paris School of Economics,57995698,Paris School of Economics,education,256,218.0,301.0,E,66.0,86,66.0,112.0
+GRAS Finance,1,University of Chicago,40347166,University of Chicago,education,1,1.0,1.0,F,1.0,3,3.0,4.0
+GRAS Finance,2,Harvard University,136199984,Harvard University,education,4,3.0,4.0,F,32.0,11,9.0,15.0
+GRAS Finance,3,Columbia University,78577930,Columbia University,education,8,8.0,9.0,F,15.0,33,29.975,41.0
+GRAS Finance,4,New York University,57206974,New York University,education,9,8.0,11.0,F,7.0,25,23.0,30.0
+GRAS Finance,5,University of Pennsylvania,79576946,University of Pennsylvania,education,6,6.0,7.0,F,5.0,18,14.0,21.0
+GRAS Finance,6,Washington University in St Louis,204465549,Washington University in St. Louis,education,67,62.0,78.0,F,38.0,47,38.975,58.0
+GRAS Finance,7,Yale University,32971472,Yale University,education,10,9.0,12.0,F,21.0,9,8.0,14.0
+GRAS Finance,8,London Business School,61544103,London Business School,education,52,45.0,58.0,F,28.0,14,9.0,17.0
+GRAS Finance,9,The University of Hong Kong,889458895,University of Hong Kong,education,25,22.0,28.0,F,8.0,124,112.0,141.0
+GRAS Finance,10,Stanford University,97018004,Stanford University,education,3,2.0,4.0,F,2.0,5,4.0,7.0
+GRAS Management,1,The Hong Kong Polytechnic University,14243506,Hong Kong Polytechnic University,education,40,36.0,42.0,B,7.0,351,323.0,383.0
+GRAS Management,2,Massachusetts Institute of Technology,63966007,Massachusetts Institute of Technology,education,12,10.0,14.0,B,17.0,20,15.0,23.0
+GRAS Management,3,Texas A&M University,91045830,Texas A&M University,education,49,44.0,58.0,B,16.0,111,96.0,134.0
+GRAS Management,4,Harvard University,136199984,Harvard University,education,4,3.0,4.0,B,27.0,11,9.0,15.0
+GRAS Management,5,Tsinghua University,99065089,Tsinghua University,education,28,25.0,32.0,B,107.0,197,173.0,225.0
+GRAS Management,6,Copenhagen Business School,180519160,Copenhagen Business School,education,21,19.0,24.0,B,2.0,114,104.0,128.0
+GRAS Management,7,National University of Singapore,165932596,National University of Singapore,education,27,24.0,31.0,B,14.0,141,126.0,166.0
+GRAS Management,8,Cornell University,205783295,Cornell University,education,18,17.0,21.0,B,20.0,63,53.0,71.0
+GRAS Management,9,"University of Michigan, Ann Arbor",27837315,University of Michigan,education,15,14.0,17.0,B,11.0,43,37.0,53.0
+GRAS Management,10,Arizona State University,55732556,Arizona State University,education,41,36.0,44.0,B,10.0,123,111.0,141.0
+GRAS Business Administration,1,Copenhagen Business School,180519160,Copenhagen Business School,education,21,19.0,24.0,B,2.0,114,104.0,128.0
+GRAS Business Administration,2,"Indiana University, Bloomington",4210119109,Indiana University Bloomington,education,20,18.0,23.0,B,3.0,44,38.0,53.0
+GRAS Business Administration,3,Monash University,56590836,Monash University,education,36,30.0,39.02499999999998,B,64.0,236,210.975,262.0
+GRAS Business Administration,4,Harvard University,136199984,Harvard University,education,4,3.0,4.0,B,27.0,11,9.0,15.0
+GRAS Business Administration,5,University of Leeds,130828816,University of Leeds,education,96,83.0,114.0,B,42.0,319,281.0,368.0
+GRAS Business Administration,6,RMIT University,82951845,RMIT University,education,81,73.0,90.0,B,136.0,412,375.975,456.0
+GRAS Business Administration,7,University of Birmingham,79619799,University of Birmingham,education,128,112.0,142.0,B,108.0,300,266.0,335.025
+GRAS Business Administration,8,"Pennsylvania State University, University Park",130769515,Pennsylvania State University,education,24,20.0,27.0,B,4.0,125,112.0,145.0
+GRAS Business Administration,9,Hanken School of Economics,5085271,Hanken School of Economics,education,262,243.0,285.0,B,122.0,244,207.0,275.0
+GRAS Business Administration,10,Audencia Business School,161463649,Audencia Business School,education,417,388.0,447.0,B,203.0,388,339.0,447.025

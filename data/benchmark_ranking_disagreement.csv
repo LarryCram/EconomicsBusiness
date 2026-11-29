@@ -1,0 +1,22 @@
+kind,a,b,n_common,median_abs_dlog10_rank,q975
+external vs external,GRAS Economics,RePEc,189,0.24234759582810167,
+external vs external,GRAS Economics,GRAS Finance,179,0.3979400086720376,
+external vs external,GRAS Finance,GRAS Management,173,0.47712125471966244,
+external vs external,GRAS Management,GRAS Business Administration,297,0.6425935377650497,
+ours vs external,ours pi,GRAS Economics,428,0.2311388253865867,
+ours vs external,ours E-node pi,GRAS Economics,428,0.1389559352842385,
+ours vs external,ours v,GRAS Economics,428,0.3467874862246563,
+ours vs external,ours pi,RePEc,274,0.43933269383026263,
+ours vs external,ours E-node pi,RePEc,274,0.31784349467363127,
+ours vs external,ours v,RePEc,274,0.4106435171148183,
+ours vs external,ours pi,GRAS Finance,188,0.2702113333733194,
+ours vs external,ours Fin/Acc-node pi,GRAS Finance,188,0.29003461136251807,
+ours vs external,ours pi,GRAS Management,436,0.45287750375824964,
+ours vs external,ours B-node pi,GRAS Management,436,0.3979400086720376,
+ours vs external,ours pi,GRAS Business Administration,357,0.6871911759438866,
+ours vs external,ours B-node pi,GRAS Business Administration,357,0.5210654045168692,
+bootstrap replicate vs baseline,ours pi (replicate),"ours pi (baseline), institutions matched to GRAS Economics",428,0.02204033477844062,0.03189995519854145
+bootstrap replicate vs baseline,ours pi (replicate),"ours pi (baseline), institutions matched to RePEc",274,0.01893017848452958,0.02896369593531659
+bootstrap replicate vs baseline,ours pi (replicate),"ours pi (baseline), institutions matched to GRAS Finance",188,0.02069047071948179,0.029047038350391283
+bootstrap replicate vs baseline,ours pi (replicate),"ours pi (baseline), institutions matched to GRAS Management",436,0.0211892990699381,0.032623999142412353
+bootstrap replicate vs baseline,ours pi (replicate),"ours pi (baseline), institutions matched to GRAS Business Administration",357,0.020356952882755002,0.03123070475858784
