@@ -75,10 +75,12 @@ def build_csr(db, run_code: str, fx: str, tau_u: int, tau_s: int, rho: int, m: t
     ref_units : non-empty string for fixtau corpora.
     direct_inst : False → author-fractional ω (inst_weight / cited_inst_weight);
                   True  → direct 1/N_inst ω (direct_inst_weight / direct_cited_inst_weight).
-    no_self_cite : if True, exclude edges where citer_source_idx == cited_source_idx
-                   AND citer_inst_idx == cited_inst_idx before building any block.
-                   Parallels zeroing the diagonal of C_SS (sources) and C_II (institutions)
-                   in the single-mode Eigenvalue method.
+    no_self_cite : if True (sigma = 1), drop every edge-list row in which the citing and
+                   cited works are in the same journal (citer_source_idx == cited_source_idx)
+                   OR the row's citing and cited institutions coincide
+                   (citer_inst_idx == cited_inst_idx), before building any block.
+                   Removes journal and institution self-references in every layout; in the
+                   single-unit layouts it parallels zeroing the diagonal of C_SS and C_II.
 
     Returns
     -------
