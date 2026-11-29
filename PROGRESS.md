@@ -1,8 +1,14 @@
 # EconomicsBusiness — Project Progress
 
-_Last updated: 2026-11-26 (QSS revision status below; the sections after it are the April 2026 record)_
+_Last updated: 2026-11-30 (QSS revision status below; the sections after it are the April 2026 record)_
 
-## QSS revision status (2026-11-26)
+## QSS revision status (2026-11-30)
+
+Since 2026-11-26: paper split into main + two supplements (committed 2026-11-27); response letter drafted (local only). A further restructure is planned in `PLAN_QSS_RESTRUCTURE.md` (three supplements, method-only S1, sensitivity section before results, σ self-reference flag). Institution validation is the main question:
+- `fig_institution_tiers.py`: box plots by tier. π is ordered on all five institution lists; v on GRAS Economics, Finance, RePEc, weakly Management, flat on GRAS Business Administration.
+- Split nodes: the E node sharpens agreement with GRAS Economics and RePEc (top-to-bottom spread 7.0→9.7 and 6.1→8.7 band widths in π). The B node leaves the business lists unchanged; next, split B into finance/accounting and other business, and examine top-10 lists.
+
+### Status 2026-11-26
 
 Branch `qss-revision`, corrected baseline `econ_bus_rev` (`ECONBUS_CONFIG=config.rev.yaml`); see CLAUDE.md and `qss_lock/README.md`.
 
