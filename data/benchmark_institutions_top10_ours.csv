@@ -1,0 +1,21 @@
+by,rank,rank_lo,rank_hi,institution_idx,name,type,a_p,rank_GRAS Economics,rank_RePEc,rank_GRAS Finance,rank_GRAS Management,rank_GRAS Business Administration
+pi,1,1.0,1.0,40347166,University of Chicago,education,550.4,1.0,6,1.0,101.0,201.0
+pi,2,2.0,3.0,1321305853,National Bureau of Economic Research,nonprofit,303.2,,1,,,
+pi,3,2.0,4.0,97018004,Stanford University,education,507.5,4.0,11,10.0,40.0,201.0
+pi,4,3.0,4.0,136199984,Harvard University,education,583.6,2.0,2,2.0,4.0,4.0
+pi,5,5.0,5.0,4210140326,Centre for Economic Policy Research,nonprofit,414.7,,22,,,
+pi,6,6.0,7.0,79576946,University of Pennsylvania,education,520.1,14.0,28,5.0,18.0,29.0
+pi,7,6.0,7.0,95457486,"University of California, Berkeley",education,518.8,5.0,7,11.0,12.0,301.0
+pi,8,8.0,9.0,78577930,Columbia University,education,613.0,9.0,25,3.0,26.0,38.0
+pi,9,8.0,11.0,57206974,New York University,education,527.6,10.0,21,4.0,43.0,101.0
+pi,10,9.0,12.0,32971472,Yale University,education,360.5,7.0,14,7.0,151.0,301.0
+v,1,1.0,1.0,1341575764,Federal Reserve Bank of Minneapolis,other,44.4,,67,,,
+v,2,2.0,2.0,1321305853,National Bureau of Economic Research,nonprofit,303.2,,1,,,
+v,3,3.0,4.0,40347166,University of Chicago,education,550.4,1.0,6,1.0,101.0,201.0
+v,4,3.0,5.0,4210140326,Centre for Economic Policy Research,nonprofit,414.7,,22,,,
+v,5,4.0,7.0,97018004,Stanford University,education,507.5,4.0,11,10.0,40.0,201.0
+v,6,5.0,8.0,20089843,Princeton University,education,285.1,6.0,12,41.0,,
+v,7,4.0,10.0,154570441,"University of California, Santa Barbara",education,145.2,41.0,109,,151.0,
+v,8,5.0,16.0,57502794,Federal Reserve Bank of Philadelphia,other,53.9,,154,,,
+v,9,8.0,14.0,32971472,Yale University,education,360.5,7.0,14,7.0,151.0,301.0
+v,10,7.0,19.024999999999977,27804330,Brown University,education,124.3,28.0,27,,,

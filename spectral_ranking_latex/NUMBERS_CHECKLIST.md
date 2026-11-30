@@ -1,5 +1,53 @@
 # In-text numbers: paper vs submitted data vs corrected baseline
 
+**Restructured 2026-11-30 to four-document structure.** Main paper (27 pages) + 3 supplements (S1 method-only, S2 specification sensitivity, S3 errors). New sections in §4 Sensitivity & Uncertainty and restructured §5 Results. Numbers below updated for the restructure; prior 2026-11-27 notes remain for reference. 
+
+**Main paper structure (2026-11-30):**
+- §1: Introduction (problem statement, main findings)
+- §2: Model in Brief (2×2 block matrix display)
+- §3: Corpus selection, data quality, field classification (finance/accounting rule)
+- §4: Sensitivity & Uncertainty (NEW section)
+  - Band rule summary: moved from §3 Data quality
+  - Bootstrap summary: 1,000 replicates resample citing works; median half-width 0.12 dex (journals) / 0.07 dex (institutions); fractional rank ±0.6% top 100, ±6% median, ±13% p90
+  - Monte Carlo summary: 4 error types (source, institution, reference, year_swap) at measured rates; top 10% essentially unchanged; corrected units move to 0.39 dex, other units s.d. 0.006–0.036
+  - Specification summary table: τ, ρ, t_c, ω, ε, χ, α, μ, σ with effect sizes; moves 0.1–0.3 dex s.d.
+- §5: Results (restructured institutions-first)
+  - §5.1 Fields: E/B, finance/accounting, split-node checks
+  - §5.2 Survivorship: Table 4, exits counted
+  - §5.3 Tiers and validation: Table 5 (journals), Table 7 (institutions), Table 6 (AIS/MNCS), 3 new figures
+  - §5.4 Enclaves
+- §6: Discussion (Section 6.1 limitations and conditions of use)
+- §7: Prospects
+
+**Supplements:**
+- S1 Framework: method-only, full math, Katz–Hubbell, cost table (bipartite 2.6 s, replicates 2.4–3.3 s)
+- S2 Specification Sensitivity: 7 parameters + 5 error types, full results
+- S3 Errors & Uncertainties: bootstrap, Monte Carlo, identity anomalies
+
+**Figures (16 total):**
+- Main (8): fig_2 (field distribution), fig_3 (rank curves + scatters), fig_4 (λ₂ separation), fig_5 (parameter sensitivity), fig_6 (time stability), fig_inst_tiers (box plots), fig_inst_tiers_split (split sharpening), fig_indicators (4-panel AIS/MNCS)
+- S2 (6): sensitivity plots
+- S3 (2): bootstrap and MC results
+
+**Key numbers for §4 Sensitivity & Uncertainty:**
+- Band rule: moved from §3; describes τ_U, τ_S thresholds
+- Bootstrap (resample, ω=0): median half-width 0.12 / 0.07 dex; rank error ±0.6% (top 100), ±6% (median), ±13% (p90)
+- Monte Carlo (source, institution, reference, year_swap): p95 ≤ 2% top 10%; median absolute error s.d. by unit type 0.006–0.036 dex
+- Specification table: 9 parameter choices + cross-checks; effect sizes 0.1–0.3 dex s.d.
+- Self-reference flag σ: 3 test runs show σ=1 (drop self-cites) does not qualitatively change top rankings but reduces densely self-citing clusters
+
+**Key numbers for §5.3 Validation and new figures:**
+- Table 5 (Journal tiers): AJG, ABDC, AIS, SJR, RePEc quartiles; misplaced = beyond adjacent tier
+- Table 6 (Indicators): v vs AIS (n=1,018, r=0.88, slope=1.05, offset=−0.02); v vs MNCS (n=3,543, r=0.76 journals, r=0.51 institutions); Δv vs citer standing (r=0.70–0.76)
+- Table 7 (Institution tiers): GRAS Economics, Finance, Management, Business Administration + RePEc; π ordered on all; v on top 3
+- Fig. 8a–d (fig_indicators): scatter v vs AIS (n=1,018), scatter v vs MNCS (n=3,543), scatter Δv vs citer standing, histogram Δv
+- Fig. 7 (fig_inst_tiers): box plots of π and v by tier (5 lists)
+- Fig. 7b (fig_inst_tiers_split): split nodes; E node sharpens π tier separation for GRAS Econ (0.7–1.6 → 2.5–4.2 band widths)
+
+---
+
+**Earlier notes (2026-11-27 and prior):**
+
 **Restructured 2026-11-27.** The paper is now `main.tex` plus `supplement1.tex` (framework, flow structure, notation) and `supplement2.tex` (error studies, identity anomalies). Line numbers below refer to the pre-split files. New numbers added in the restructure:
 - §3 Data quality and S2.3: 99 accepted institution corrections (35 merges incl. 22 namesake, 6 drops, 58 includes; 2 rejected) + 2 journal merges; institutions 1,957 → 1,979, journals 1,565 → 1,564; removed identifiers 0.86% of institution a_p in the locked baseline; spillover s.d. 0.006 (institutions, p99 0.014) / 0.036 (journals, p99 0.10), 36 journals > 0.06 dex; moved-units table (Brown 2.46 → 6.06, rank 106 → 10, …). Source: scratch `s2_anomalies.py` (locked vs `econ_bus_rev` baseline rankings).
 - §4.4 error summary: resample median half-width 0.12 / 0.07 dex; rank half-width ±0.6% (top 100), median ±6% and p90 ±13% below; metadata errors p95 ≤ 2% for the top 10%.

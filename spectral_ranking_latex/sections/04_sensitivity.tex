@@ -1,0 +1,70 @@
+%!TeX root = ../main.tex
+% ---------------------------------------------------------------
+\section{Specification and error sensitivity}
+\label{sec:sensitivity}
+% ---------------------------------------------------------------
+
+The model contains several parameters that influence the ranking. Beyond the structural choices of section layouts, fields, and time windows presented in Section~\ref{sec:results}, the model includes parameters whose choice, while somewhat arbitrary, alters influence values. This section summarises the effect of varying these parameters, and of two error studies: a bootstrap over works to estimate sampling variability, and a Monte Carlo study of random metadata errors.
+
+\subsection{Specification sensitivity}
+
+A difference is \emph{in band} when its 95\% interval contains zero, \emph{near} when the interval misses zero by less than its own width, and \emph{far} otherwise. This taxonomy sets the scale of agreement when $v$ is compared with other indicators or parameter choices.
+
+The bootstrap follows the stability intervals of the Leiden Ranking~\citep{waltmanLeidenRanking20112012}: 1,000 replicates resample the citing works with replacement and pass through the full pipeline. The median half-width of the 95\% interval of $\log v$ is 0.12 for journals and 0.07 for institutions. In fractional rank, the half-width is about $\pm0.6\%$ for the top $\approx$100 units of each type; below rank 100 its median is $\pm6\%$ and its 90th centile $\pm13\%$.
+
+The Monte Carlo study applies four kinds of metadata error at assumed rates: publication years shifted across the edges of the census window, works misattributed to another journal or institution, and misdirected references. The errors leave the top 10\% of units essentially unchanged (95th centile of the rank half-width at most 2\%), with occasional large moves among lower-ranked units that lose or gain a single highly referenced work. Corrected units (from the correction table in Supplement~3) move far outside their Monte Carlo bands (by up to 0.39 in $\log v$), while the other units hardly move (s.d.\ 0.006 for institutions and 0.036 for journals). These intervals measure sampling and metadata precision.
+
+\subsection{Parameter variations}
+
+Specification choices, by contrast, move units by 0.1--0.3 in $\log v$ (s.d.), larger than sampling and metadata error. Table~\ref{tab:sensitivity_summary} shows the effect of seven parameter variations on journal and institution influence. All results use the same frozen corpus and baseline pipeline.
+
+Raising the work-per-year threshold to $\tau_I{=}\tau_S{=}40$ reduces the corpus size to around 40\% for journals and 57\% for institutions. Despite this reduction, the influence scores of the surviving units track the baseline closely, with Spearman rank coefficients $>~0.97$. However, the higher threshold removes low-ranked units differentially, raising influence for the most influential units and lowering it over the bulk of units.
+
+Removing the normalisation of reference list lengths ($\rho{=}1$) leads to substantial changes in individual influence values across all units. The overlapping census and target windows for the baseline model `over-count' references that are close in publication date. When the census window is reduced to one year ($t_c=2024$), total reference counts reduce and many values of $v$ change.
+
+Moving between institution weights based on author fractional counting and uniform counting ($\omega=1$) leads to very small changes in journal $v$. When the baseline is modified by including sentinel units ($\varepsilon=1$), the presence of single large journal and sink for all corpus units reduces the normalised size of within-corpus exchanges.
+
+Bibliometric spectral rankings commonly use the Katz--Hubbell resolvent with attenuation $\alpha<1$ and a prior $\boldsymbol{\mu}$~\citep{bollenJournalStatus2006, bergstromEigenfactorMetrics2008}. Removing unit self-references ($\sigma=1$), as the Eigenfactor does, lowers $\log v$ by about 0.04 for units with $v<1$. The full details are in Supplement~2 (Section~\ref{S2-sec:kh}).
+
+\begin{table}[!htbp]
+  \centering
+  \small
+  \caption{Specification sensitivity: median and standard deviation of shifts in $\log v$ for the baseline parameters. Bootstrap gives every unit a 95\% interval for $\log v$; median half-widths are 0.12 for journals and 0.07 for institutions. Parameter changes are measured relative to the baseline ($\tau_I{=}20$, $\tau_S{=}10$, $\rho{=}0$, $\omega{=}0$, $\varepsilon{=}0$, $\alpha{=}1$, $\sigma{=}0$). Specification variations move units by 0.1--0.3 dex (s.d.) in $\log v$, while sampling (bootstrap) and metadata error are smaller at 0.07--0.12 dex. See Supplement~2 for full details.}
+  \label{tab:sensitivity_summary}
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{lllrr}
+    \toprule
+    Parameter & Variation & Units & Median $\Delta\log v$ & S.D. $\Delta\log v$ \\
+    \midrule
+    \multicolumn{5}{@{}l}{\textit{Specification choices}} \\[2pt]
+    $\tau_I,\tau_S$ & 40 (vs 20, 10) & journals & $-0.039$ & $0.106$ \\
+                    &                  & institutions & $-0.077$ & $0.062$ \\
+    $\rho$ & 1 (vs 0) & journals & $-0.075$ & $0.182$ \\
+           &          & institutions & $0.020$ & $0.116$ \\
+    $t_c$ & 2024 only & journals & $-0.012$ & $0.207$ \\
+          &           & institutions & $-0.010$ & $0.097$ \\
+    $\omega$ & 1 (vs 0) & journals & $0.004$ & $0.019$ \\
+             &          & institutions & $0.005$ & $0.045$ \\
+    $\varepsilon$ & 1 (vs 0) & journals & $0.039$ & $0.301$ \\
+                  &          & institutions & $0.159$ & $0.244$ \\
+    $\sigma$ & 1 (vs 0) & journals & $-0.058$ & $0.698$ \\
+             &          & institutions & $-0.070$ & $0.109$ \\
+    $\alpha, \mu$ & KH 0.85 & journals & $0.204$ & $0.494$ \\
+                  &         & institutions & $0.107$ & $0.171$ \\
+    \midrule
+    \multicolumn{5}{@{}l}{\textit{Error studies}} \\[2pt]
+    & Bootstrap & journals & --- & 0.121 (half-width) \\
+    &           & institutions & --- & 0.067 (half-width) \\
+    & MC: pub-year errors & journals & --- & 0.038 (half-width) \\
+    &                      & institutions & --- & 0.033 (half-width) \\
+    & MC: journal misattr. & journals & --- & 0.001 (half-width) \\
+    &                      & institutions & --- & 0.001 (half-width) \\
+    & MC: institution misattr. & journals & --- & 0.009 (half-width) \\
+    &                           & institutions & --- & 0.014 (half-width) \\
+    & MC: reference misattr. & journals & --- & 0.016 (half-width) \\
+    &                        & institutions & --- & 0.017 (half-width) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Specification variations (0.1--0.3 dex s.d. in $\log v$) substantially outweigh sampling (0.07--0.12 dex half-width) and metadata error. The choice of parameters therefore matters for interpretation: different specifications yield different rankings, and the relative standing of units depends on choices regarding which parts of the reference network are included, how heavily they are weighted, and over what time window they are measured. The comparison of specifications against external indicators and expert judgment (Section~\ref{sec:indicators}) provides a basis for preferring one choice over another; the error bands measure precision within a chosen specification.

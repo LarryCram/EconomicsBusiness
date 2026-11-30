@@ -2,6 +2,7 @@
 \input{preamble}
 \externaldocument[S1-]{supplement1}
 \externaldocument[S2-]{supplement2}
+\externaldocument[S3-]{supplement3}
 
 \title{\papertitle}
 \authorblock
@@ -11,21 +12,13 @@
 \maketitle
 
 \begin{abstract}
-Bibliometric rankings usually treat journals and institutions differently, clouding
-their inter-dependent roles.
-We introduce a recirculating cardinal spectral ranking that treats journals and institutions
-in four layouts:
-journal to journal (similar to the Clarivate Eigenfactor score),
+Journals and institutions play key roles in the research system. They are often studied separately using citation analysis. We introduce a cardinal spectral ranking that treats journals and institutions symmetrically in four layouts: journal to journal (similar to the Clarivate Eigenfactor score),
 institution to institution (the institutional counterpart), all units to all units (full citation matrix),
-and journal to institution to journal (recirculating or bipartite).
-Stable, unique influence vectors for journals and institutions are derived by resolving
-suitably conditioned matrix representations of these structures.
+and journal to institution to journal. This recirculating representation (the bipartite journal–institution network) is the focus of this paper. Stable, unique influence vectors for journals and institutions are derived by resolving matrix representations of these structures.
 Applied to the economics and business journal literature in OpenAlex,
 the method produces interpretable joint rankings with error bands, whose
 sensitivity to model parameters is examined. The recirculating model
-links journals and institutions to reinforce the hierarchy of influence. Journal influence agrees closely with the Article Influence Score, and departs from field-normalised citation scores in the direction of the standing of the citing units. Journal rankings are stabilised
-by the inclusion of institutions, and very few units decline markedly over 25 years. The results also shed light on the relative standing of economics and business journals.
-The study also uncovers enclaves, pockets of research in which hundreds of
+links journals and institutions to reinforce the hierarchy of influence. Journal influence agrees with the Article Influence Score. Institution influence departs from Mean Normalized Citation Score (MNCS) due to the recognition of the influence of citing works. Rankings remain stable for long-lived, high-influence journals and institutions, with 84\% of journals and 95\% of institutions maintaining above-average influence from 2000-04 to 2020-24. The results help to explain the relative standing of economics and business journals when ranked together. The study also uncovers enclaves, pockets of research in which hundreds of
 highly cited works appear in low-ranked journals and come from low-ranked institutions.
 
 \medskip\noindent
@@ -36,9 +29,10 @@ Katz-Hubbell resolvent, ranking economics and business
 \input{sections/01_introduction}
 \input{sections/02_model_brief}
 \input{sections/03_processing}
-\input{sections/04_results}
-\input{sections/05_discussion}
-\input{sections/06_prospects}
+\input{sections/04_sensitivity}
+\input{sections/05_results}
+\input{sections/06_discussion}
+\input{sections/07_prospects}
 \input{sections/07_addenda}
 
 \printbibliography

@@ -241,7 +241,7 @@ GRAS Economics,National Graduate Institute for Policy Studies,Japan,201,11629233
 GRAS Economics,New York University Abu Dhabi,United Arab Emirates,201,120250893.0,exact,New York University Abu Dhabi
 GRAS Economics,Newcastle University,United Kingdom,201,84884186.0,exact,Newcastle University
 GRAS Economics,NTNU - Norwegian University of Science and Technology,Norway,201,,,
-GRAS Economics,Osaka University,Japan,201,14314212.0,prefix,Osaka University of Economics
+GRAS Economics,Osaka University,Japan,201,98285908.0,alias,The University of Osaka
 GRAS Economics,Polytechnic University of Milan,Italy,201,,,
 GRAS Economics,Pontifical Catholic University of Chile,Chile,201,,,
 GRAS Economics,Queen's University,Canada,201,204722609.0,exact,Queen's University
@@ -422,7 +422,7 @@ GRAS Economics,Florida State University,United States,401,103163165.0,exact,Flor
 GRAS Economics,Free University of Bozen-Bolzano,Italy,401,171543936.0,exact,Free University of Bozen-Bolzano
 GRAS Economics,Goldsmiths' College,United Kingdom,401,,,
 GRAS Economics,Gran Sasso Science Institute,Italy,401,4210150763.0,exact,Gran Sasso Science Institute
-GRAS Economics,Guangdong University of Finance and Economics,China,401,4210149618.0,prefix,Guangdong University of Finance
+GRAS Economics,Guangdong University of Finance and Economics,China,401,201459984.0,alias,Guangdong University Of Finances and Economics
 GRAS Economics,Guangdong University of Foreign Studies,China,401,186272606.0,exact,Guangdong University of Foreign Studies
 GRAS Economics,Guangzhou University,China,401,37987034.0,exact,Guangzhou University
 GRAS Economics,Harbin Institute of Technology,China,401,204983213.0,exact,Harbin Institute of Technology
@@ -2057,7 +2057,7 @@ RePEc,Bilkent Üniversitesi → İktisat Bölümü,Turkey,455,,,
 RePEc,Yonsei University → College of Business and Economics,South Korea,456,193775966.0,exact,Yonsei University
 RePEc,Koç Üniversitesi → İktisadi ve İdari Bilimler Fakültesi,Turkey,457,,,
 RePEc,Appalachian State University → Department of Economics,United States,458,430192.0,exact,Appalachian State University
-RePEc,State University of New York-Binghamton (SUNY) → Department of Economics,United States,459,1327163397.0,prefix,State University of New York
+RePEc,State University of New York-Binghamton (SUNY) → Department of Economics,United States,459,123946342.0,alias,Binghamton University
 RePEc,King's College London → Department of Political Economy,United Kingdom,460,183935753.0,exact,King's College London
 RePEc,Stony Brook University - SUNY → Economics Department,United States,461,59553526.0,prefix,Stony Brook University
 RePEc,Groupe EDHEC (École de Hautes Études Commerciales du Nord),France,462,,,

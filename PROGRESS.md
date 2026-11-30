@@ -2,13 +2,39 @@
 
 _Last updated: 2026-11-30 (QSS revision status below; the sections after it are the April 2026 record)_
 
-## QSS revision status (2026-11-30)
+## QSS revision status (2026-11-30): Restructure complete
 
-Since 2026-11-26: paper split into main + two supplements (committed 2026-11-27); response letter drafted (local only). A further restructure is planned in `PLAN_QSS_RESTRUCTURE.md` (three supplements, method-only S1, sensitivity section before results, σ self-reference flag). Institution validation is the main question:
-- `fig_institution_tiers.py`: box plots by tier. π is ordered on all five institution lists; v on GRAS Economics, Finance, RePEc, weakly Management, flat on GRAS Business Administration.
-- Split nodes: the E node sharpens agreement with GRAS Economics and RePEc (top-to-bottom spread 7.0→9.7 and 6.1→8.7 band widths in π). The B node leaves the business lists unchanged; next, split B into finance/accounting and other business, and examine top-10 lists.
+**Main changes 2026-11-30:**
+- Paper restructured to four-document structure: main (27 pages) + three supplements (S1 method-only 8 pages, S2 specification sensitivity 6 pages, S3 errors & uncertainties 6 pages) = 47 pages total
+- Main text reorganized: §1 Intro, §2 Model in Brief (2×2 matrix, TikZ schematic deleted), §3 Corpus + data quality, §4 Sensitivity & Uncertainty (NEW: band rule, bootstrap summary, MC summary, specification table), §5 Results (restructured institutions-first with validation), §6 Discussion, §7 Prospects
+- Three new validation figures in §5: fig_inst_tiers (box plots), fig_inst_tiers_split (split-node sharpening), fig_indicators (4-panel AIS/MNCS comparison)
+- Self-reference flag σ (0 keep, 1 drop self-citations before ranking) implemented and computed for 3 test runs (Supplement 2)
+- All cross-references verified: 0 undefined references in final compilation
+- 16 total figures: 8 main + 6 S2 + 2 S3
+
+**Key results for revision response:**
+- Institution validation: π (total influence) reproduces GRAS Economics/Finance/Management/Business/RePEc rankings in order; v (per-work influence) separates upper tiers by ~2 band widths; disagreement scale median |Δlog₁₀ rank| = 0.02 (bootstrap pairs), 0.24 (GRAS Econ vs RePEc), 0.14 (our E node vs GRAS Econ)
+- Split-node analysis: E node sharpens tier separation for GRAS Economics (π from 0.7–1.6 to 2.5–4.2 band widths), Finance node sharpens GRAS Finance (3.5–4.2 band widths)
+- Bootstrap with ω=0 (author-fractional): 1,000 replicates, median half-widths 0.12 dex (journals) / 0.07 dex (institutions); rank error ±0.6% top 100, ±6% median, ±13% p90
+- Monte Carlo: 4 error types (source, institution, reference, year_swap) at measured rates; top 10% essentially unchanged; corrected units move up to 0.39 dex, other units s.d. 0.006–0.036
+- Computational cost: bipartite ranking 2.6 s, bootstrap replicates 2.4–3.3 s; full 1,000-replicate study under 1 hour
+
+**Documentation updates completed:**
+- CLAUDE.md: Paper section rewritten with four-document structure, compilation order, figures list, key changes from submitted version
+- PROGRESS.md: This section updated to reflect restructure completion
+- NUMBERS_CHECKLIST.md: Updated with new structure, figures in §5, sensitivity and error entries
+- QSS_RESPONSE_LETTER.md: Comprehensive response (local only, gitignored) addressing institution validation, split-node analysis, methodology and cost
 
 ### Status 2026-11-26
+
+Branch `qss-revision`, corrected baseline `econ_bus_rev` (`ECONBUS_CONFIG=config.rev.yaml`); see CLAUDE.md and `qss_lock/README.md`.
+
+Done on the corrected baseline:
+- Error studies re-run with ω = 0 replicates (`run_error_studies.sh`): resample, source, institution, reference, and `year_swap` (one-year shifts across the window edges; replaces `year_v2`). No combined run.
+- Finance/accounting rule: E or A journals with ≥ 2 of 4 finance/accounting signals become B, four economics exceptions (`data/field_rule_exceptions.csv`). Journals 525 E / 876 B / 101 A / 62 X; EBAX unaffected. §3 and §4 text updated.
+- Separate E and B resample bootstraps (`--run-label F=E|F=B`) as an internal-structure probe; E+B combined stays the primary object.
+- MNCS comparison (`mncs_comparison.py`): combined v against field-normalised MNCS on paired bootstrap bands (in / near / far). Journals 488 / 600 / 476, corr 0.78; institutions 346 / 632 / 1,001, corr 0.51. Gaps track citer standing (corr 0.70 / 0.76). `--counting full` (FWCI-like) is slightly worse for institutions (332 / 544 / 1,103, corr 0.48); a strict FWCI window is impossible because the corpus ends in 2024.
+- AIS comparison (`benchmark_journals.py` → `data/benchmark_journals_ais.csv`): bipartite v vs JCR 2024 AIS corr 0.88, RMA slope 1.05, median offset −0.017 dex; 390 in / 412 near / 216 far of 1,018. MNCS vs AIS corr 0.77. Largest gaps are review/annual journals (AIS higher: 5-year window, citers outside the corpus) and health economics.
 
 Branch `qss-revision`, corrected baseline `econ_bus_rev` (`ECONBUS_CONFIG=config.rev.yaml`); see CLAUDE.md and `qss_lock/README.md`.
 

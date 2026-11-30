@@ -1,0 +1,127 @@
+%!TeX root = ../supplement2.tex
+% Supplement 2: specification sensitivity (moved from §4.3 of the paper and from Supplement 1, plus sigma and chi)
+
+The model of Supplement~1 contains several choices that are made by the analyst rather than set by the data: the output thresholds $\tau_S$ and $\tau_I$, the reference-list weighting $\rho$, the census window $t_c$, the institution weighting $\omega$, the treatment of references that cross the corpus boundary $\varepsilon$, the self-reference flag $\sigma$, the journal--institution balance $\chi$, and the resolvent ($\alpha$, $\boldsymbol{\mu}$). This supplement reports how the influence values of the paper respond to each choice. The responses are differences of specification, not noise; the errors and uncertainties of the baseline are reported in Supplement~3. Section~\ref{M-sec:sensitivity} of the paper summarises both.
+
+Each variant changes one choice and is compared with the baseline on the units the two runs share (Table~\ref{tab:sensitivity_full}). We report the median and the standard deviation of $\Delta\log v$, and the rank displacement among the leading units: the median of $|\Delta\log_{10}(\text{rank})|$ over the units in the top 50 of either run, after both are re-ranked within the shared units. A rank displacement of 0.1 means that a typical leading unit moves by a factor of $10^{0.1}\approx1.26$ in rank, for example from 20th to 25th. The same measure is used in the paper to compare our ranking with external rankings (Section~\ref{M-sec:indicators}). Figures~\ref{fig:fig5a}--\ref{fig:fig5d} plot each variant against the baseline rank.
+
+\begin{table}[!htbp]
+  \centering
+  \small
+  \caption{Specification choices and error studies on one scale. Specification rows: median and standard deviation of $\Delta\log v$ (variant minus reference run) over the shared units; rank: median $|\Delta\log_{10}\text{rank}|$ over the top 50 of either run. Error rows (Supplement~3): median half-width of the 95\% interval of $\log v$ over 1,000 replicates, and the median over replicates of the same rank measure. $^a$Robust s.d.\ (1.4826 times the median absolute deviation); 13 journals that lose most of their links move by more than 1 and three become unreferenced (excluded). Source: \texttt{data/sensitivity\_summary.csv}.}
+  \label{tab:sensitivity_full}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    & \multicolumn{3}{c}{Journals} & \multicolumn{3}{c}{Institutions} \\
+    \cmidrule(lr){2-4}\cmidrule(l){5-7}
+    Specification choice (reference run) & median & s.d. & rank & median & s.d. & rank \\
+    \midrule
+    $\tau_I=\tau_S=40$                              & $-0.04$ & 0.11 & 0.04 & $-0.08$ & 0.06 & 0.05 \\
+    $\rho=1$, full reference counts                 & $-0.08$ & 0.18 & 0.24 & 0.02    & 0.12 & 0.11 \\
+    census window 2024 only                         & $-0.01$ & 0.21 & 0.09 & $-0.01$ & 0.10 & 0.06 \\
+    $\omega=1$, equal institution shares            & 0.00    & 0.02 & 0.01 & 0.01    & 0.05 & 0.05 \\
+    $\varepsilon=1$, sentinel units                 & 0.04    & 0.30 & 0.19 & 0.16    & 0.24 & 0.33 \\
+    $\sigma=1$, no self-references                  & $-0.06$ & 0.12$^a$ & 0.04 & $-0.07$ & 0.11 & 0.06 \\
+    $\alpha=0.85$, uniform prior                    & 0.20    & 0.49 & 0.24 & 0.11    & 0.17 & 0.04 \\
+    unit-weighted prior ($\alpha=0.85$, uniform)    & 0.01    & 0.02 & 0.04 & 0.00    & 0.01 & 0.00 \\
+    $\sigma=1$ at $\alpha=0.85$ ($\alpha=0.85$)     & $-0.02$ & 0.07 & 0.10 & $-0.04$ & 0.07 & 0.04 \\
+    $\chi^*$ (joint layout, $\chi=0.5$)             & 0.00    & 0.00 & 0.00 & 0.00    & 0.00 & 0.00 \\
+    \midrule
+    Error study (Supplement~3) & \multicolumn{2}{r}{half-width} & rank & \multicolumn{2}{r}{half-width} & rank \\
+    \midrule
+    bootstrap over works          & & 0.12  & 0.03 & & 0.07  & 0.04 \\
+    publication-year errors       & & 0.04  & 0.01 & & 0.03  & 0.02 \\
+    journal misattribution        & & 0.00  & 0.00 & & 0.00  & 0.00 \\
+    institution misattribution    & & 0.01  & 0.00 & & 0.01  & 0.00 \\
+    reference misattribution      & & 0.02  & 0.00 & & 0.02  & 0.00 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Output thresholds}
+\label{sec:tau}
+
+Raising the work-per-year thresholds to $\tau_I=\tau_S=40$ reduces the corpus to 664 journals and 1,134 institutions, about 40\% and 57\% of the baseline. The influence values of the surviving units track the baseline closely (Figure~\ref{fig:fig5a}). However, the higher threshold removes low-ranked units differentially, raising influence for the most influential units and lowering it over the bulk of units: the median shift in $\log v$ is $-0.04$ for journals and $-0.08$ for institutions, with standard deviations of 0.11 and 0.06. The median ordinal rank shift among the surviving units is 7.4\% for journals and 6.6\% for institutions, while the leading units barely move (rank displacement 0.04 and 0.05).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{../plots/fig_5a_latex.pdf}
+  \caption{Influence $v$ against baseline ordinal rank with the thresholds raised to $\tau_I=\tau_S=40$ ($N_S=664$, $N_I=1{,}134$). Black line: baseline; points: variant. Left: journals; right: institutions. Units absent from the variant are omitted.}
+  \label{fig:fig5a}
+\end{figure}
+
+\section{Reference-list weighting}
+\label{sec:rho}
+
+Removing the normalisation of reference-list lengths ($\rho=1$) lowers average journal influence slightly ($-0.08$ in $\log v$) while introducing substantial changes in individual values: the standard deviation of $\Delta\log v$ is 0.18 for journals and 0.12 for institutions (Figure~\ref{fig:fig5b}). These variations occur across all units, giving a median change in ordinal rank of 5\% for journals and institutions. Among the leading journals the rank displacement is 0.24, the largest of any specification choice: with full counting, journals whose works carry long reference lists pass on more influence.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{../plots/fig_5b_latex.pdf}
+  \caption{As Figure~\ref{fig:fig5a}, for full reference counting ($\rho=1$).}
+  \label{fig:fig5b}
+\end{figure}
+
+\section{Census window}
+\label{sec:census}
+
+The overlapping census and target windows of the baseline count references between works published close together. When the census window is reduced to one year ($t_c=2024$), the number of references falls and many values of $v$ change (standard deviation 0.21 for journals and 0.10 for institutions; 1,364 journals and 1,857 institutions remain). Because the reduction in citing--cited pairs is spread evenly over $\mathbf{H}$, the shape of the influence distribution is similar to the baseline (Figure~\ref{fig:fig5c}).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{../plots/fig_5c_latex.pdf}
+  \caption{As Figure~\ref{fig:fig5a}, for the census window 2024 only.}
+  \label{fig:fig5c}
+\end{figure}
+
+\section{Institution weighting}
+\label{sec:omega}
+
+Moving from author-fractional institution weights ($\omega=0$) to equal shares for the institutions of a work ($\omega=1$) leads to very small changes in journal influence (standard deviation 0.02). For institutions the standard deviation is 0.05 with no change in the median, and the median ordinal rank changes by less than 2\% (Figure~\ref{fig:fig5e}).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{../plots/fig_5e_latex.pdf}
+  \caption{As Figure~\ref{fig:fig5a}, for equal institution shares ($\omega=1$).}
+  \label{fig:fig5e}
+\end{figure}
+
+\section{References across the corpus boundary}
+\label{sec:epsilon}
+
+Including the sentinel units ($\varepsilon=1$) adds one large external journal and one large external institution that act as source and sink for references crossing the corpus boundary. They reduce the normalised size of the exchanges within the corpus, flattening and shuffling the distribution of $v$ (Figure~\ref{fig:fig5f}). The standard deviation of $\Delta\log v$ is 0.30 for journals and 0.24 for institutions (median shifts 0.04 and 0.16), and the median ordinal rank shift is around 10\%. Among the leading institutions the rank displacement is 0.33, the largest of any choice. A single pair of sentinel units is only a coarse representation of the references that cross the boundary; the paper's baseline excludes them.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{../plots/fig_5f_latex.pdf}
+  \caption{As Figure~\ref{fig:fig5a}, with the sentinel units included ($\varepsilon=1$).}
+  \label{fig:fig5f}
+\end{figure}
+
+\section{Self-references}
+\label{sec:sigma}
+
+Removing self-references ($\sigma=1$) lowers influence slightly for most units: the median shift in $\log v$ is $-0.06$ for journals and $-0.07$ for institutions, with a robust standard deviation of 0.12 and 0.09. The leading units hardly move (rank displacement 0.04 and 0.06). A small number of journals respond strongly. Without their self-references, eight journals give no references to institutions and seven receive none, so the influence of the latter falls to (nearly) zero; 13 journals move by more than 1 in $\log v$. Because the unit set is kept fixed, these journals are not pruned, and the largest eigenvalue of $\mathbf{H}$ falls marginally below one (0.99983). In the journal-only layout, which is closest to the Eigenfactor, the robust standard deviation is 0.07, and at $\alpha=0.85$ removing self-references lowers $\log v$ by 0.02 for journals and 0.04 for institutions (standard deviations 0.07). Self-referencing therefore contributes little to the influence values or ranks of this corpus, except for the few journals that are largely self-contained.
+
+\section{Journal--institution balance}
+\label{sec:chi}
+
+The balance $\chi$ enters the reference matrix only through $\chi(1-\chi)$, which is stationary at $\chi=1/2$ (Supplement~1, Section~\ref{S1-sec:matrix}). In the bipartite baseline it cancels under row normalisation. In the joint layout, the unit-count balance $\chi^*=N_I/(N_S+N_I)=0.559$ changes $\chi(1-\chi)$ from 0.250 to 0.247, and $\log v$ by at most 0.001. The choice of $\chi$ near balance is therefore immaterial for this corpus.
+
+\section{Attenuation and prior}
+\label{sec:kh}
+
+Commonly, bibliometric spectral rankings adopt the Katz--Hubbell (PageRank) resolvent, with an attenuation $\alpha<1$ \citep{katzNewStatusIndex1953} and a boundary condition $\boldsymbol{\mu} \ne \mathbf{0}$ \citep{hubbellInputoutputApproachClique1965, bollenJournalStatus2006, bergstromEigenfactorMetrics2008}. With $\alpha=0.85$ and a uniform prior, the baseline is substantially altered (Figure~\ref{fig:fig5d}). Units that have low $v$ in the Perron--Frobenius ranking are held up by the floor $(1-\alpha)\boldsymbol{\mu}$ on $\boldsymbol{\pi}$, which compresses the scale: the median shift in $\log v$ is 0.20 for journals and 0.11 for institutions, with standard deviations of 0.49 and 0.17. Because $v_p \propto \pi_p/a_p$, units with few works amplify this lift, leading to the occasional large rises in Figure~\ref{fig:fig5d}; 167 journals rise by more than 1 in $\log v$. Comparison of the bipartite and single-unit Katz--Hubbell rankings in Figure~\ref{fig:fig5d} shows the interplay between the layouts and the resolvent: routing through institutions tends to spread influence compared with single-unit influence, although both are raised by the floor. The choice between the uniform and the unit-weighted prior makes little difference, less than 0.02 in $\log v$, because $N_S$ and $N_I$ are similar.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{../plots/fig_5d_latex.pdf}
+  \caption{Perron--Frobenius ranking (black line) compared with the bipartite Katz--Hubbell (green points) and single-unit Katz--Hubbell (red points) rankings, with $\alpha=0.85$ and uniform prior $\boldsymbol{\mu}$. Left: journals; right: institutions. The $x$-axis is the baseline (Perron--Frobenius) rank.}
+  \label{fig:fig5d}
+\end{figure}
+
+\section{Unit pruning}
+\label{sec:pruning}
+
+The removal of disconnected components, dangling units and unreferenced units (Supplement~1, Section~\ref{S1-sec:numerics}) removes no units from the bipartite baseline, and eight journals from the journal-only layout. In every Perron--Frobenius run reported in the paper the dominant eigenvalue is unique, and the second eigenvalue has modulus at most 0.94 (joint layout), so the ranking is unique and the iteration well conditioned.

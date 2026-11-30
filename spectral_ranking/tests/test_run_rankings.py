@@ -84,7 +84,7 @@ def test_dense_rank_desc_single():
 
 def test_runs_from_csv_total_count():
     runs = runs_from_csv()
-    assert len(runs) == 33
+    assert len(runs) == 39
 
 
 def test_runs_from_csv_time_series_labels():
@@ -126,6 +126,18 @@ def test_runs_from_csv_epsilon_zero_for_others():
     for p in runs:
         if p.label != 'baseline-eps':
             assert p.epsilon == 0, f'{p.label} has unexpected epsilon={p.epsilon}'
+
+
+def test_runs_from_csv_sigma():
+    runs = runs_from_csv()
+    sig = {p.label for p in runs if p.sigma == 1}
+    assert sig == {'baseline-sigma1', 'SS-only-sigma1', 'alpha85_uniform-sigma1'}
+
+
+def test_table_name_sigma_suffix():
+    runs = {p.label: p for p in runs_from_csv()}
+    assert table_name(runs['baseline-sigma1']) == table_name(runs['baseline']) + '_sigma1'
+    assert not table_name(runs['baseline']).endswith('_sigma1')
 
 
 def test_runs_from_csv_run_code_format():

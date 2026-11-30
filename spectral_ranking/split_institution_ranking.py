@@ -21,10 +21,17 @@ Reads (read-only): WORKING/edge_lists.duckdb, WORKING/rankings.duckdb,
                    PARQUET corpus_works / corpus_authorships / source_master.
 Writes:            WORKING/revision.duckdb (never the baseline databases).
 
+With --fin-split, business journals that carry at least two of the four
+finance/accounting signals of the field rule (FIN_ACC_SQL in
+prepare_data/apply_institution_corrections.py) form a fifth field F, so each
+institution has separate finance/accounting (F) and other-business (B) nodes.
+Tables are then suffixed _fin. Journal-level checks keep the field_eb labels.
+
 Usage:
-  .venv/bin/python spectral_ranking/split_institution_ranking.py
+  .venv/bin/python spectral_ranking/split_institution_ranking.py [--fin-split]
 """
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -36,12 +43,13 @@ from scipy.sparse.csgraph import connected_components
 
 sys.path.insert(0, str(Path(__file__).parent))          # spectral_ranking/
 sys.path.insert(0, str(Path(__file__).parent.parent))   # project root
+sys.path.insert(0, str(Path(__file__).parent.parent / 'prepare_data'))
 
 from util import load_config, load_runs
 from build_csr import build_csr, CSRData
 from katz_ranker import rank
 
-FCODE = {'E': 1, 'B': 2, 'A': 3, 'X': 4}
+FCODE = {'E': 1, 'B': 2, 'A': 3, 'X': 4, 'F': 5}   # F only with --fin-split
 FNAME = {v: k for k, v in FCODE.items()}
 M_BIP = (0, 1, 1, 0)
 CHI = 0.5
@@ -245,7 +253,20 @@ def top_mix(v: pd.Series, field: dict, k=20, drop=()):
 
 # ── Main ────────────────────────────────────────────────────────────────────────
 
+def finance_sources(parquet: Path) -> set:
+    """Business journals with at least two finance/accounting signals (field rule)."""
+    from apply_institution_corrections import FIN_ACC_SQL
+    q = (f"SELECT source_idx FROM read_parquet('{parquet / 'source_master.parquet'}') "
+         f"WHERE field_eb = 'B' AND ({FIN_ACC_SQL})")
+    return set(duckdb.sql(q).df().source_idx.astype('int64'))
+
+
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--fin-split', action='store_true',
+                    help='separate finance/accounting (F) from other business (B) nodes')
+    args = ap.parse_args()
+    sfx = '_fin' if args.fin_split else ''
     paths = load_config()
     bl = next(r for r in load_runs() if r['label'] == 'baseline')
     rc, tu, ts = bl['run_code'], bl['tau_u'], bl['tau_s']
@@ -262,6 +283,10 @@ def main():
     field = dict(zip(sm.source_idx, sm.field_eb))
     fmap = pd.DataFrame({'source_idx': sm.source_idx.astype('int64'),
                          'fcode': sm.field_eb.map(FCODE).astype('int64')})
+    if args.fin_split:
+        fin = finance_sources(paths.parquet)
+        fmap.loc[fmap.source_idx.isin(fin), 'fcode'] = FCODE['F']
+        print(f"finance/accounting split: {int((fmap.fcode == FCODE['F']).sum())} B journals -> F")
 
     def rk(fx, m):
         t = f"rk_{rc}_{fx}_tauU{tu}_tauS{ts}_vartau_rho0_m{m}_chi50_alpha100"
@@ -361,13 +386,13 @@ def main():
         out.register('src_df', src_df)
         out.register('inst_df', inst_df)
         out.register('nodes_df', nodes)
-        out.execute(f"CREATE OR REPLACE TABLE instsplit_sources_{tag} AS SELECT * FROM src_df")
-        out.execute(f"CREATE OR REPLACE TABLE instsplit_institutions_{tag} AS SELECT * FROM inst_df")
-        out.execute(f"CREATE OR REPLACE TABLE instsplit_nodes_{tag} AS SELECT * FROM nodes_df")
+        out.execute(f"CREATE OR REPLACE TABLE instsplit_sources_{tag}{sfx} AS SELECT * FROM src_df")
+        out.execute(f"CREATE OR REPLACE TABLE instsplit_institutions_{tag}{sfx} AS SELECT * FROM inst_df")
+        out.execute(f"CREATE OR REPLACE TABLE instsplit_nodes_{tag}{sfx} AS SELECT * FROM nodes_df")
 
     s = pd.DataFrame(summary)
     out.register('s', s)
-    out.execute("CREATE OR REPLACE TABLE instsplit_summary AS SELECT * FROM s")
+    out.execute(f"CREATE OR REPLACE TABLE instsplit_summary{sfx} AS SELECT * FROM s")
     out.close()
     print("\nwritten to", paths.working / 'revision.duckdb')
 

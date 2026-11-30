@@ -8,6 +8,7 @@ Usage
 -----
   python spectral_ranking/run_rankings.py              # all non-skipped rows
   python spectral_ranking/run_rankings.py --baseline-only
+  python spectral_ranking/run_rankings.py --labels baseline-sigma1,SS-only-sigma1   # only these rows
 
 Run schedule
 ------------
@@ -62,6 +63,7 @@ class RunParams:
     ref_units:   str  = ''    # non-empty → fixtau corpus
     direct_inst: bool = False  # False = author-fractional ω; True = 1/N_inst ω
     epsilon:     int  = 0     # 1 → include cross-boundary sentinel edges
+    sigma:       int  = 0     # 1 → drop journal and institution self-references
 
 
 _MU_SUFFIX = {
@@ -79,8 +81,9 @@ def table_name(p: RunParams) -> str:
     mu_sfx    = _MU_SUFFIX.get(p.mu_type, f'_mu{p.mu_type}')
     omega_sfx = '_omega1' if p.direct_inst else ''
     eps_sfx   = '_eps1' if p.epsilon else ''
+    sigma_sfx = '_sigma1' if p.sigma else ''
     return (f'rk_{p.run_code}_{p.fx}_tauU{p.tau_u}_tauS{p.tau_s}{tau_sfx}'
-            f'_rho{p.rho}_m{mstr}_chi{chi_str}_alpha{alpha_int}{mu_sfx}{omega_sfx}{eps_sfx}')
+            f'_rho{p.rho}_m{mstr}_chi{chi_str}_alpha{alpha_int}{mu_sfx}{omega_sfx}{eps_sfx}{sigma_sfx}')
 
 
 def _make_mu(mu_type: str, n_s: int, n_u: int) -> 'np.ndarray | None':
@@ -129,6 +132,7 @@ def runs_from_csv() -> list:
             ref_units=r.get('ref_units', ''),
             direct_inst=bool(int(r.get('omega', 0))),
             epsilon=int(r.get('epsilon', 0)),
+            sigma=int(r.get('sigma', 0)),
         ))
     return result
 
@@ -183,6 +187,9 @@ def ensure_catalog(db) -> None:
     if 'epsilon' not in cols:
         db.execute("ALTER TABLE _catalog ADD COLUMN epsilon INTEGER")
         db.execute("UPDATE _catalog SET epsilon = 0")
+    if 'sigma' not in cols:
+        db.execute("ALTER TABLE _catalog ADD COLUMN sigma INTEGER")
+        db.execute("UPDATE _catalog SET sigma = 0")
 
 
 def write_result(db, tname: str, p: RunParams, result, csr_data) -> None:
@@ -224,11 +231,11 @@ def write_result(db, tname: str, p: RunParams, result, csr_data) -> None:
     n_u = csr_data.n_u if result.pi_u is not None else 0
     db.execute(
         """INSERT OR REPLACE INTO _catalog
-           (table_name, run_code, fx, tau_u, tau_s, rho, omega, epsilon,
+           (table_name, run_code, fx, tau_u, tau_s, rho, omega, epsilon, sigma,
             m_SS, m_SI, m_IS, m_II, chi, alpha, mu_type,
             n_s, n_u, lam1, lam2, iters, final_norm, label, created_at)
-           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-        [tname, p.run_code, p.fx, p.tau_u, p.tau_s, p.rho, int(p.direct_inst), p.epsilon,
+           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+        [tname, p.run_code, p.fx, p.tau_u, p.tau_s, p.rho, int(p.direct_inst), p.epsilon, p.sigma,
          p.m[0], p.m[1], p.m[2], p.m[3],
          p.chi, p.alpha, p.mu_type,
          n_s, n_u,
@@ -303,7 +310,8 @@ def run_one(el_db, rk_db, p: RunParams, verbose: bool = True) -> bool:
 
     t0 = datetime.now()
     data = build_csr(el_db, p.run_code, p.fx, p.tau_u, p.tau_s, p.rho, p.m, p.ref_units,
-                     direct_inst=p.direct_inst, epsilon=p.epsilon)
+                     direct_inst=p.direct_inst, epsilon=p.epsilon,
+                     no_self_cite=bool(p.sigma))
     t_csr = (datetime.now() - t0).total_seconds()
 
     mu = _make_mu(p.mu_type, data.n_s, data.n_u)
@@ -356,6 +364,8 @@ def main():
     parser = argparse.ArgumentParser(description='Spectral ranking pipeline')
     parser.add_argument('--baseline-only', action='store_true',
                         help='Run baseline only (fast sanity check)')
+    parser.add_argument('--labels', default='',
+                        help='comma-separated params.csv labels to run (others are left alone)')
     args = parser.parse_args()
 
     paths = load_config()
@@ -377,10 +387,14 @@ def main():
         _T['open_db'] = _time.perf_counter() - t0
 
         t0 = _time.perf_counter()
-        if args.baseline_only:
-            schedule = [p for p in runs_from_csv() if p.label == 'baseline']
-        else:
-            schedule = runs_from_csv()
+        labels = {'baseline'} if args.baseline_only else \
+                 {x.strip() for x in args.labels.split(',') if x.strip()}
+        schedule = runs_from_csv()
+        partial = bool(labels)
+        if partial:
+            schedule = [p for p in schedule if p.label in labels]
+            missing = labels - {p.label for p in schedule}
+            assert not missing, f'labels not in params.csv: {sorted(missing)}'
         _T['schedule'] = _time.perf_counter() - t0
 
         t0 = _time.perf_counter()
@@ -389,8 +403,11 @@ def main():
         _T['ensure_catalog'] = _time.perf_counter() - t0
 
         t0 = _time.perf_counter()
-        print('=== Cleaning stale tables ===')
-        clean_stale(rk_db, schedule)
+        if partial:     # a partial schedule must not drop the other runs' tables
+            print('=== Partial run: stale-table cleaning skipped ===')
+        else:
+            print('=== Cleaning stale tables ===')
+            clean_stale(rk_db, schedule)
         _T['clean_stale'] = _time.perf_counter() - t0
 
         n_ok = n_skip = 0
