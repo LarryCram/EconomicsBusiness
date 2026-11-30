@@ -5,7 +5,7 @@
 % ---------------------------------------------------------------
 
 
-A glossary of the terms used in the model is exhibited in Table~\ref{tab:parameters}. There are three structural arrangements: (1) layouts, picked by the block mask $m$ and labelled by superscripts: $SS$ (journal-only, $m=1000$), $II$ (institution-only, $0001$), $\mathrm{bip}$ (bipartite, $0110$) and $\mathrm{joint}$ ($1111$), (2) subfields, picked from $\mathfrak{F}$ ($E, B, A, X$), and (3) census and target time windows, overlapped ($t_c=t_t$) and picked from the sets \[\{T_t: t = 1 \ldots 5\} = \{[2000, 2004], [2005, 2009], [2010, 2014], [2015,2019], [2020,2024]\}.\] These fully overlapping windows `overcount' references to recent works in each window. We also present a sensitivity analysis for the parameters $\rho,~\chi,~\omega,~\varepsilon,~(\alpha,~\mu),~\rm{and}~t_c$, and summarise a bootstrap study of work-induced ranking instability and a Monte Carlo study of metadata errors (Supplement~2). Results focus on $\mathbf{v}_S$ and $\mathbf{v}_I$, the journal and institution influence vectors, derived from the ranking probability by Equation \ref{eq:vstar}. An instance of the model is designated using a subscript for the unit and superscripts as required to designate structural arrangements and parameters. For example, $\mathbf{v}_S^{SS,E,T_5}$ is the journal influence vector in the journal-only layout ($m=1000$) for $F=E$ (economics) and census and target windows 2020--2024; superscripts are omitted for the baseline. Throughout this work, logarithms are base 10.
+A glossary of the terms used in the model is exhibited in Table~\ref{tab:parameters}. There are three structural arrangements: (1) layouts, picked by the block mask $m$ and labelled by superscripts: $SS$ (journal-only, $m=1000$), $II$ (institution-only, $0001$), $\mathrm{bip}$ (bipartite, $0110$) and $\mathrm{joint}$ ($1111$), (2) subfields, picked from $\mathfrak{F}$ ($E, B, A, X$), and (3) census and target time windows, overlapped ($t_c=t_t$) and picked from the sets \[\{T_t: t = 1 \ldots 5\} = \{[2000, 2004], [2005, 2009], [2010, 2014], [2015,2019], [2020,2024]\}.\] Results focus on $\mathbf{v}_S$ and $\mathbf{v}_I$, the journal and institution influence vectors, derived from the ranking probability by Equation \ref{eq:vstar}. An instance of the model is designated using a subscript for the unit and superscripts as required to designate structural arrangements and parameters. For example, $\mathbf{v}_S^{SS,E,T_5}$ is the journal influence vector in the journal-only layout ($m=1000$) for $F=E$ (economics) and census and target windows 2020--2024; superscripts are omitted for the baseline. Throughout this work, logarithms are base 10.
 
 Figure~\ref{fig:fig_3by} compares influence values across the four unit masks. The $x$-direction is the ordinal rank of journals (left) and institutions (right) in the baseline (i.e. bipartite layout, $\varepsilon=0,~\rho=0,~\omega=0,~\chi=0.5,~\alpha=1,~\mu=0,~T_5 = [2020-2024]$ and $F=EBAX,~\rm{all~subfields}$). The solid black curve traces the corresponding baseline influence value $v$ in the $y$-direction. Units near $v=1$ lie near the work-count weighted average influence per work, corresponding to rank position $\approx$19\% for journals and $\approx$27\% for institutions. For most journals and institutions, $v$ lies between  1 and 0.1. Overlaid on the bipartite journal curve are $v_S^{SS}$ (red: journal-only) and $v_S^{\mathrm{joint}}$ (green: joint). A point on the $x$-axis is the same unit in every case. For institutions, we show $v_I^{II}$ (institution-only) and $v_I^{\mathrm{joint}}$ (joint). 
 
@@ -20,7 +20,7 @@ Figure~\ref{fig:fig_3by} compares influence values across the four unit masks. T
   \label{fig:fig_3by}
 \end{figure}
 
-Notable features are the small proportion of high-$v$ units, the tightness of the institution dispersion compared with journals, and the difference between the journal influence in the bipartite baseline $v_S^{\mathrm{bip}}$ and the journal-only case $v_S^{SS}$. These features arise from the structure of the reference matrices $\mathbf{H}$ and $\mathbf{M}$, in particular the way that references spread as they are given, and concentrate as they are received. Supplement~1 (Section~\ref{S1-sec:flows}) measures both with the Shannon evenness \citep{stirlingGeneralFrameworkAnalysing2007} of each row (how evenly a unit spreads the references it gives) and of the column marginal (how evenly references are received), and converts row evenness to an effective fan-out, the geometric mean number of units reached in one step (Table~\ref{S1-tab:kernel_structure}).
+Notable features are the small proportion of high-$v$ units, the tightness of the institution dispersion compared with journals, and the difference between the journal influence in the bipartite baseline $v_S^{\mathrm{bip}}$ and the journal-only case $v_S^{SS}$. These features arise from the structure of the reference matrices $\mathbf{H}$ and $\mathbf{M}$, in particular the way that references spread as they are given, and concentrate as they are received. Supplement~1 (Section~\ref{S1-sec:flows}) measures both with the Shannon evenness \citep{stirlingGeneralFrameworkAnalysing2007} of each row (how evenly a unit spreads the references it gives) and of the column marginal (how evenly references are received), and converts row evenness to an effective fan-out, the geometric mean number of units reached in one step.
 
 In one step, institutions spread outgoing references more broadly than journals (mean row evenness 0.73 for $\mathbf{C}_{II}$ against 0.47 for $\mathbf{C}_{SS}$; fan-out 255 against 32 units), while receiving incoming references only slightly more evenly (column evenness 0.95 against 0.90). The two-step bipartite kernel $\mathbf{M}_S=\mathbf{H}_{SI}\mathbf{H}_{IS}$ spreads references more evenly than $\mathbf{C}_{SS}$ (0.81 against 0.47) while narrowing the spread of incoming references (0.84 against 0.90). The bipartite round-trip spreads attention/influence broadly while rewarding the most-cited journals, raising $v$ for high-ranked journals as shown in Figure~\ref{fig:fig_3by}: normalisation of influence then reduces $v$ for lower ranked journals. For institutions, $\mathbf{M}_I$ is more balanced (row evenness 0.90, column evenness 0.93): bipartite paths make little difference compared with institution-only paths, although $v_I^{II}$ is slightly less than $v_I^{\mathrm{bip}}$ for the highest ranks. The joint block model covering the full citation matrix yields $v$ between the bipartite and single-unit value.
 
@@ -127,45 +127,6 @@ and the associated increase in research-active faculty size.
   \label{fig:figstability}
 \end{figure}
 
-\subsection{Parameter sensitivity}
-\label{sec:sensitivity}
-
-In addition to the structural results presented above (units, subfields and time windows), the model includes several parameters whose choice, while arbitrary, alters the influence values.  Figure~\ref{fig:fig5} shows influence $v$ against baseline rank for five parameter variants, overlaid on the baseline. 
-
-\begin{figure}[!htbp]
-  \centering
-  \includegraphics[width=0.8\textwidth]{../plots/fig_5_latex.pdf}
-  \caption{Parameter sensitivity of influence $v$ against baseline
-    ordinal rank.
-    Left: journals.  Right: institutions.
-    Black line: baseline ($\tau_I{=}20$, $\tau_S{=}10$, $\rho{=}0$, $\alpha{=}1$, $\varepsilon{=}0$).
-    Red $\times$: $\tau{=}40$ ($N_S{=}664$, $N_I{=}1{,}134$).
-    Blue $\times$: $\rho{=}1$.
-    Green $\times$: census year 2024 only.
-    Yellow $\times$: $\omega=1$.
-    Purple $\times$: $\varepsilon=1$.
-    $x$-axis locked to baseline rank; units absent from a variant are omitted.}
-  \label{fig:fig5}
-\end{figure}
-
-Raising the work-per-year threshold to $\tau_I{=}\tau_S{=}40$ reduces the corpus size to around 40\% for journals and 57\% for institutions. Despite this reduction, the influence scores of the surviving units track the baseline closely, with Spearman coefficients $>~0.97$. However, the higher threshold removes low-ranked units differentially, raising influence for the most influential units and lowering it over the bulk of units (median shift $-0.04$ in $\log{v}$ for journals and $-0.08$ for institutions, with standard deviations of $0.11$ and $0.06$). Consequently, the median absolute ordinal rank shift is large among the lower-influence population, 7.4\% for journals and 6.6\% for institutions that remain in the corpus.
-
-Removing the normalisation of reference list lengths ($\rho{=}1$)
-leads to a small overall reduction of average journal influence, $-0.07$ in $\log(v)$, while introducing substantial changes in individual influence values, (standard deviation - s.d. - in $\log(v)$ 0.2 for journals and 0.1 for institutions). These relatively large fractional variations occur across all units, leading to a median change in ordinal rank of 5\% for journals and institutions. 
-
-The overlapping census and target windows for the baseline model `over-count' references that are close in publication date. When the census window is reduced to one year ($t_c=2024$), total reference counts reduce and many values of $v$ change  (s.d. 0.2 for journals, 0.1 for institutions). Because the reduction in citer-cited pairs occurs uniformly over $\mathbf{H}$ the shape of $v$ for journals and institutions is similar to the baseline.
-
-Moving between institution weights based on author fractional counting and uniform counting leads to very small changes in journal $v$; for institutions the s.d. is 0.04 with no change in median value, and the median ordinal rank changes by less than 2\%.
-
-When the baseline is modified by including the sentinel units ($\varepsilon=1$) the presence of the single large journal and sink for all corpus units reduces the normalised size of within-corpus exchanges, flattening and shuffling the distribution of $v$ for journals and institutions. The standard deviation of the shift in $\log(v)$ is 0.30 for journals and 0.24 for institutions (median shifts 0.04 and 0.16), and the median ordinal rank shift is around 10\%. We emphasise that the use of single sentinel units is only a coarse approximation to the flow of references to and from the corpus.
-
-Bibliometric spectral rankings commonly use the Katz--Hubbell resolvent with attenuation $\alpha<1$ and a prior $\boldsymbol{\mu}$ \citep{bollenJournalStatus2006, bergstromEigenfactorMetrics2008}. With $\alpha=0.85$ and a uniform prior, the floor $(1-\alpha)\boldsymbol{\mu}$ lifts the units with low $v$ and compresses the scale, while the choice between the two priors changes $\log v$ by less than 0.02. Removing unit self-references, as the Eigenfactor does, lowers $\log v$ by about 0.04 for units with $v<1$ (s.d.\ 0.08 for journals and 0.07 for institutions). Supplement~1 (Section~\ref{S1-sec:kh}) gives the details.
-
-\subsection{Errors and uncertainties}
-\label{sec:errors}
-
-Supplement~2 reports three error studies on the corrected corpus. The first is a bootstrap over works, which follows the stability intervals of the Leiden Ranking \citep{waltmanLeidenRanking20112012}: 1,000 replicates resample the citing works with replacement and pass through the full pipeline. The median half-width of the 95\% interval of $\log v$ is 0.12 for journals and 0.07 for institutions. In fractional rank, the half-width is about $\pm0.6\%$ for the top $\approx$100 units of each type; below rank 100 its median is $\pm6\%$ and its 90th centile $\pm13\%$. The second is a Monte Carlo study of four kinds of metadata error at assumed rates: publication years shifted across the edges of the census window, works misattributed to another journal or institution, and misdirected references (Table~\ref{S2-tab:oa_errors}). The errors leave the top 10\% of units essentially unchanged (95th centile of the rank half-width at most 2\%), with occasional large moves among lower-ranked units that lose or gain a single highly referenced work. The third catalogues the identity anomalies corrected before ranking (Section~\ref{sec:sources}). Corrected units move far outside their Monte Carlo bands (by up to 0.39 in $\log v$), while the other units hardly move (s.d.\ 0.006 for institutions and 0.036 for journals). These intervals measure sampling and metadata precision. They do not cover the specification choices of Section~\ref{sec:sensitivity}, such as $\rho$, the census window or $\varepsilon$, which move units by 0.1--0.3 in $\log v$ (s.d.).
-
 \subsection{Comparison with established indicators}
 \label{sec:indicators}
 
@@ -213,6 +174,13 @@ The mean normalised citation score (MNCS) of the Leiden Ranking \citep{waltmanLe
   \end{tabular}
 \end{table}
 
+\begin{figure}[!tbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{../plots/fig_indicators_latex.pdf}
+  \caption{Agreement between influence $v$ and established indicators. Top left: $\log v$ (journals) vs $\log$ Article Influence Score (AIS), with $n=1,018$, $r=0.88$, reduced-major-axis slope 1.05. Top right: $\log v$ (journals) vs field-normalised MNCS, $n=1,564$, $r=0.78$, slope 1.21. Bottom left: $\log v$ (institutions) vs field-normalised MNCS, $n=1,979$, $r=0.51$, slope 1.54. Bottom right: difference $\Delta=\log v-\log$ MNCS vs citer standing (reference-weighted mean $\log v$ of citing units, relative to corpus mean), showing the correlation 0.70 (journals) and 0.76 (institutions). Bands: 95\% bootstrap intervals for $v$. The systematic difference between $v$ and MNCS reflects the weighting of references by the influence of the citing units (citer standing).}
+  \label{fig:fig_indicators}
+\end{figure}
+
 Published institutional rankings in these fields grow with output. ShanghaiRanking's Global Ranking of Academic Subjects \citep[GRAS;][]{shanghairankingGRAS2025} counts papers and citations, and RePEc aggregates the scores of an institution's authors \citep{repecRankings2026}. The like-for-like comparison is therefore with total influence $\pi$, while per-work $v$ is an intensity that these rankings do not report. Table~\ref{tab:institution_tiers} compares both with four GRAS subjects and the RePEc institution ranking, matched by name within country (188--436 institutions per list). Total influence separates adjacent tiers by about two band widths throughout (1.3--3.8), with two exceptions below one in the management and business-administration lists. Per-work $v$ also separates the upper tiers of the economics, finance and RePEc lists, but it barely tracks GRAS Business Administration (0.3--1.0 band widths). The institutional spectral ranking therefore reproduces the established hierarchy where the comparison is like for like, and $v$ adds a dimension, influence per work, that the established rankings do not measure.
 
 \begin{table}[!htbp]
@@ -233,6 +201,20 @@ Published institutional rankings in these fields grow with output. ShanghaiRanki
     \bottomrule
   \end{tabular}
 \end{table}
+
+\begin{figure}[!tbp]
+  \centering
+  \includegraphics[width=0.9\textwidth]{../plots/fig_inst_tiers_latex.pdf}
+  \caption{Institution influence $v$ (baseline) by tier of five institutional rankings: GRAS Economics, Finance, Management and Business Administration (2025) and RePEc (2026). Box plots show the distribution of per-work influence $v$ by tier of each list. Median $\log v$ separates adjacent tiers by about two band widths in economics, finance and RePEc rankings, but only 0.3--1.0 band widths in management and business administration rankings.}
+  \label{fig:fig_inst_tiers}
+\end{figure}
+
+\begin{figure}[!tbp]
+  \centering
+  \includegraphics[width=0.9\textwidth]{../plots/fig_inst_tiers_split_latex.pdf}
+  \caption{Institution ranking with split institution nodes. Each institution is separated into up to four field-specific nodes (economics $E$, business $B$, ambiguous $A$, out-of-scope $X$) based on the field of the journal publishing each of its works. Left: nodes ordered by the combined per-work influence $v$ of the original institution. Right: comparison of whole-institution ranking with GRAS Economics ranking. The split economics node (open circle) sharpens the tier separation in GRAS Economics (median band widths 2.5--4.2 vs 0.7--1.6 for the whole institution), and the split finance/accounting node sharpens GRAS Finance (3.5--4.2 vs 0.4--2.2). Other field splits (business, out-of-scope) show no improvement.}
+  \label{fig:fig_inst_tiers_split}
+\end{figure}
 
 \subsection{Enclaves}
 
