@@ -58,3 +58,4 @@ config.rev.yaml
 
 # Full pip freeze of the QSS venv: local only (unrelated packages raised Dependabot alerts); see qss_lock/README.md
 qss_lock/requirements-qss.txt
+.vscode/
